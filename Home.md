@@ -67,7 +67,7 @@ Copy/extract into linux/ as ```busybox.ppc```.
 Now create some files:
 
 ```sh
-cat <<EOF >initrd.txt
+cat <<EOF2 >initrd.txt
 dir /dev 0755 0 0
 nod /dev/console 0600 0 0 c 5 1
 
@@ -97,15 +97,15 @@ file /etc/inittab inittab 0644 0 0
 
 dir /etc/udhcpc 0775 0 0
 file /etc/udhcpc/default.script udhcpc.sh 0755 0 0
-EOF
-cat <<EOF > inittab
+EOF2
+cat <<EOF2 > inittab
 ::sysinit:/etc/rcS
 
 ::askfirst:-/bin/sh
 
 ::restart:/sbin/init
-EOF
-cat <<EOF > rcS
+EOF2
+cat <<EOF2 > rcS
 #!/bin/sh
 set -e -x
 
@@ -138,8 +138,8 @@ ifconfig eth0 hw ether 54:52:00:12:34:56
 udhcpc -i eth0 -b
 
 echo "Running"
-EOF
-cat <<EOF >udhcpc.sh
+EOF2
+cat <<EOF2 >udhcpc.sh
 #!/bin/sh
 # install as /usr/share/udhcpc/default.script
 
@@ -161,7 +161,7 @@ EOF
 
   ;;
 esac
-EOF
+EOF2
 ```
 
 Then build the initramfs image:
