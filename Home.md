@@ -58,6 +58,10 @@ This is experimental!
 git clone https://github.com/mdavidsaver/linux.git
 cd linux
 make ARCH=powerpc CROSS_COMPILE=powerpc-linux-gnu- mvme3100_defconfig
+cat <<EOF >>.config
+CONFIG_INITRAMFS_SOURCE="myinitrd.cpio"
+EOF
+make silentoldconfig
 make
 ```
 
