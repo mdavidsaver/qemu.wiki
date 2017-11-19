@@ -40,3 +40,8 @@ qemu-system-ppc \
 -bios /path/to/tomload.bin
 -kernel /path/to/investigate.bin
 ```
+
+## Set Additional GEVs
+
+The MOTLoad "Global Environment Variable" area is simulated with some default parameters.
+More can be added with ```-append "var1=val var2=val2"```.
