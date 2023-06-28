@@ -1,6 +1,21 @@
 # MVME3100 simulation
 
+## Status
+
+As of 2023, the mvme3100 model has effectively become a fork of QEMU 2.12 (circa 2018)
+for lack of time/effort to port/rewrite for newer QEMU.
+You have been warned.
+
 ## Completeness
+
+This simulation does model
+
+* I2C RTC and EEPROM
+* TSI148 PCI to VME bridge
+* mvme3100 CPLD logic
+* mvme3100 board
+* Various MRF VME and PCI devices
+* SIS 8300L2
 
 This simulation does not model
 
@@ -12,6 +27,40 @@ Differences
 
 * Host bridge actually for mpc8544
 * Extra SMP "spin" region
+
+
+## QEMU
+
+```sh
+git clone --branch vme https://github.com/mdavidsaver/qemu.git qemu-vme
+mkdir qemu-vme/build
+cd qemu-vme/build
+../configure \
+--target-list=ppc-softmmu,i386-softmmu \
+--enable-trace-backends=log \
+--disable-debug-tcg \
+--disable-gnutls \
+--disable-gcrypt \
+--disable-sdl \
+--disable-gtk \
+--disable-vte \
+--enable-kvm \
+--enable-linux-aio \
+--enable-spice \
+--disable-libusb \
+--enable-vhost-vsock \
+--disable-opengl \
+--enable-attr \
+--enable-cap-ng \
+--disable-virtfs \
+--enable-vhost-vsock \
+--enable-vde \
+--disable-virglrenderer \
+--disable-modules \
+--disable-werror
+make
+./build/ppc-softmmu/qemu-system-ppc --version
+```
 
 ## BIOS
 
